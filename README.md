@@ -6,7 +6,7 @@ The project provides searchable NativeDB explorers, list conversion utilities, a
 
 ## 🎮 Supported Games
 
-The NativeDB currently supports six RAGE Engine games:
+The NativeDB currently supports seven RAGE Engine games:
 
 | Game                           | NativeDB    |    Natives |
 | ------------------------------ | ----------- | ---------: |
@@ -14,6 +14,7 @@ The NativeDB currently supports six RAGE Engine games:
 | **Red Dead Redemption 2**      | `rdr2.php` |      7,132 |
 | **Grand Theft Auto IV**        | `gta4.php`  |      2,630 |
 | **Grand Theft Auto V**         | `gta5.php`   |      6,701 |
+| **Grand Theft Auto VI**        | `gta6.php`   |      6,649 |
 | **Midnight Club: Los Angeles** | `mncla.php` |      1,267 |
 | **Max Payne 3**                | `mp3.php`   |      3,813 |
 | **Total**                      |             | **25,039** |
