@@ -1,3 +1,25 @@
+<!-- index.php -->
+<?php 
+require_once 'assets/php/connect.php'; 
+require_once 'assets/php/auth.php'; 
+// Public page — do NOT force a redirect. Just detect whether the visitor is logged in. 
+$user = null; 
+$isLoggedIn = false; 
+try { 
+	$userId = function_exists('current_user_id') ? current_user_id() : null;
+		if ($userId) { 
+			$stmt = $auth_pdo->prepare('SELECT id, username, display_name, profile_pic FROM users WHERE id = ?');
+			$stmt->execute([$userId]); $user = $stmt->fetch();
+			
+			if ($user) $isLoggedIn = true; 
+		} 
+	} catch (Throwable $e) { 
+		$user = null; 
+		$isLoggedIn = false;
+	} 
+	$displayName = $isLoggedIn ? ($user['display_name'] ?: $user['username']) : ''; 
+	$avatar = $isLoggedIn ? $user['profile_pic'] : ''; 
+?>
 <!DOCTYPE html>
 
 <html lang="en">
@@ -49,6 +71,82 @@
         pointer-events: none;
         z-index: 0;
     }
+	
+	.auth-corner {
+		position: fixed;
+		top: 20px;
+		right: 24px;
+		z-index: 100;
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.auth-corner .auth-link {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--text-secondary);
+		text-decoration: none;
+		padding: 7px 14px;
+		border-radius: 100px;
+		border: 1px solid transparent;
+		transition: all 0.2s ease;
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+	}
+
+	.auth-corner .auth-link:hover {
+		background: rgba(255, 255, 255, 0.05);
+		border-color: var(--border-color);
+		color: var(--text-primary);
+	}
+
+	.auth-corner .auth-link.primary {
+		color: #0a0a0f;
+		background: var(--accent);
+		border-color: var(--accent);
+	}
+
+	.auth-corner .auth-link.primary:hover {
+		background: var(--accent-hover);
+		border-color: var(--accent-hover);
+		box-shadow: 0 0 16px var(--accent-glow);
+		color: #0a0a0f;
+	}
+
+	.auth-corner .auth-user {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		text-decoration: none;
+		color: inherit;
+		padding: 3px 12px 3px 3px;
+		border-radius: 100px;
+		border: 1px solid var(--border-color);
+		background: rgba(255, 255, 255, 0.03);
+		backdrop-filter: blur(8px);
+		-webkit-backdrop-filter: blur(8px);
+		transition: all 0.2s ease;
+	}
+
+	.auth-corner .auth-user:hover {
+		background: rgba(255, 255, 255, 0.06);
+		border-color: var(--accent);
+	}
+
+	.auth-corner .auth-user .avatar {
+		width: 28px;
+		height: 28px;
+		border-radius: 50%;
+		object-fit: cover;
+		display: block;
+	}
+
+	.auth-corner .auth-user .uname {
+		font-size: 13px;
+		font-weight: 600;
+		color: var(--text-primary);
+	}
 
     /* Page content */
     .container {
@@ -66,7 +164,7 @@
     /* Hero section */
     .hero {
         text-align: center;
-        margin-bottom: 64px;
+        margin-bottom: 48px;
         animation: fadeInUp 0.6s ease;
     }
 
@@ -83,64 +181,17 @@
         color: var(--text-secondary);
         letter-spacing: 0.5px;
         text-transform: uppercase;
-        margin-bottom: 24px;
+        margin-bottom: 12px;
+        margin-right: 6px;
     }
 
-    .hero-badge .dot-green {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #4ade80;
-        box-shadow: 0 0 8px #4ade80;
-        animation: pulse 2s ease-in-out infinite;
-    }
-
-    .hero-badge .dot-red {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #de4a4a;
-        box-shadow: 0 0 8px #de4a4a;
-        animation: pulse 2s ease-in-out infinite;
-    }
-
-    .hero-badge .dot-orange {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #f97316;
-        box-shadow: 0 0 8px #f97316;
-        animation: pulse 2s ease-in-out infinite;
-    }
-
-    /* GTA IV */
-    .hero-badge .dot-blue {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #38bdf8;
-        box-shadow: 0 0 8px #38bdf8;
-        animation: pulse 2s ease-in-out infinite;
-    }
-	
-	.hero-badge .dot-pink {
-		width: 6px;
-		height: 6px;
-		border-radius: 50%;
-		background: #ec4899;
-		box-shadow: 0 0 8px #ec4899;
-		animation: pulse 2s ease-in-out infinite;
-	}
-
-    /* RDR */
-    .hero-badge .dot-gold {
-        width: 6px;
-        height: 6px;
-        border-radius: 50%;
-        background: #d6a85f;
-        box-shadow: 0 0 8px #d6a85f;
-        animation: pulse 2s ease-in-out infinite;
-    }
+    .hero-badge .dot-green { width: 6px; height: 6px; border-radius: 50%; background: #4ade80; box-shadow: 0 0 8px #4ade80; animation: pulse 2s ease-in-out infinite; }
+    .hero-badge .dot-red { width: 6px; height: 6px; border-radius: 50%; background: #de4a4a; box-shadow: 0 0 8px #de4a4a; animation: pulse 2s ease-in-out infinite; }
+    .hero-badge .dot-orange { width: 6px; height: 6px; border-radius: 50%; background: #f97316; box-shadow: 0 0 8px #f97316; animation: pulse 2s ease-in-out infinite; }
+    .hero-badge .dot-blue { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation: pulse 2s ease-in-out infinite; }
+    .hero-badge .dot-gold { width: 6px; height: 6px; border-radius: 50%; background: #d6a85f; box-shadow: 0 0 8px #d6a85f; animation: pulse 2s ease-in-out infinite; }
+    /* New GTA VI Pink Dot */
+    .hero-badge .dot-pink { width: 6px; height: 6px; border-radius: 50%; background: #D9567A; box-shadow: 0 0 8px #D9567A; animation: pulse 2s ease-in-out infinite; }
 
     .hero h1 {
         display: flex;
@@ -173,12 +224,32 @@
         line-height: 1.6;
     }
 
+    /* Section Headers */
+    .section-header {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--text-muted);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 20px;
+        padding-left: 4px;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+    .section-header::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--border-color);
+    }
+
     /* Cards grid — 4 columns on desktop */
     .grid {
         display: grid;
         grid-template-columns: repeat(4, minmax(0, 1fr));
         gap: 14px;
-        margin-bottom: 64px;
+        margin-bottom: 48px;
     }
 
     .card {
@@ -204,6 +275,7 @@
     .card:nth-child(5) { animation-delay: 0.25s; }
     .card:nth-child(6) { animation-delay: 0.3s; }
     .card:nth-child(7) { animation-delay: 0.35s; }
+    .card:nth-child(8) { animation-delay: 0.4s; }
 
     @keyframes fadeInUp {
         from { opacity: 0; transform: translateY(20px); }
@@ -213,9 +285,7 @@
     .card::before {
         content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
+        top: 0; left: 0; right: 0;
         height: 2px;
         background: var(--card-accent);
         opacity: 0;
@@ -225,10 +295,7 @@
     .card::after {
         content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        right: 0;
-        bottom: 0;
+        top: 0; left: 0; right: 0; bottom: 0;
         background: radial-gradient(circle at top right, var(--card-glow) 0%, transparent 60%);
         opacity: 0;
         transition: opacity 0.3s ease;
@@ -305,57 +372,22 @@
     }
 
     /* Per-card theming */
-    .card-rdr {
-        --card-accent: #ef4444;
-        --card-glow: rgba(239, 68, 68, 0.12);
-        --card-icon-bg: rgba(239, 68, 68, 0.1);
+    .card-rdr { --card-accent: #ef4444; --card-glow: rgba(239, 68, 68, 0.12); --card-icon-bg: rgba(239, 68, 68, 0.1); }
+    .card-gta { --card-accent: #4ade80; --card-glow: rgba(74, 222, 128, 0.12); --card-icon-bg: rgba(74, 222, 128, 0.1); }
+    .card-mp3 { --card-accent: #f97316; --card-glow: rgba(249, 115, 22, 0.12); --card-icon-bg: rgba(249, 115, 22, 0.1); }
+    .card-gta4 { --card-accent: #38bdf8; --card-glow: rgba(56, 189, 248, 0.14); --card-icon-bg: rgba(56, 189, 248, 0.1); }
+    .card-rdr-original { --card-accent: #d6a85f; --card-glow: rgba(214, 168, 95, 0.14); --card-icon-bg: rgba(214, 168, 95, 0.1); }
+    .card-mncla { --card-accent: #3b00a8; --card-glow: rgba(59, 0, 168, 0.14); --card-icon-bg: rgba(59, 0, 168, 0.1); }
+    
+    /* New GTA VI Midnight Pink Theme */
+    .card-gta6 { 
+        --card-accent: #D9567A; 
+        --card-glow: rgba(217, 86, 122, 0.15); 
+        --card-icon-bg: rgba(217, 86, 122, 0.1); 
     }
 
-    .card-gta {
-        --card-accent: #4ade80;
-        --card-glow: rgba(74, 222, 128, 0.12);
-        --card-icon-bg: rgba(74, 222, 128, 0.1);
-    }
-	
-	.card:nth-child(8) { animation-delay: 0.4s; }
-	
-	.card-mncla {
-		--card-accent: #3b00a8;
-		--card-glow: rgba(59, 0, 168, 0.14);
-		--card-icon-bg: rgba(59, 0, 168, 0.1);
-	}
-
-    .card-mp3 {
-        --card-accent: #f97316;
-        --card-glow: rgba(249, 115, 22, 0.12);
-        --card-icon-bg: rgba(249, 115, 22, 0.1);
-    }
-
-    /* GTA IV */
-    .card-gta4 {
-        --card-accent: #38bdf8;
-        --card-glow: rgba(56, 189, 248, 0.14);
-        --card-icon-bg: rgba(56, 189, 248, 0.1);
-    }
-
-    /* RDR */
-    .card-rdr-original {
-        --card-accent: #d6a85f;
-        --card-glow: rgba(214, 168, 95, 0.14);
-        --card-icon-bg: rgba(214, 168, 95, 0.1);
-    }
-
-    .card-creator {
-        --card-accent: #6c8cff;
-        --card-glow: rgba(108, 140, 255, 0.12);
-        --card-icon-bg: rgba(108, 140, 255, 0.1);
-    }
-
-    .card-converter {
-        --card-accent: #a78bfa;
-        --card-glow: rgba(167, 139, 250, 0.12);
-        --card-icon-bg: rgba(167, 139, 250, 0.1);
-    }
+    .card-creator { --card-accent: #6c8cff; --card-glow: rgba(108, 140, 255, 0.12); --card-icon-bg: rgba(108, 140, 255, 0.1); }
+    .card-converter { --card-accent: #a78bfa; --card-glow: rgba(167, 139, 250, 0.12); --card-icon-bg: rgba(167, 139, 250, 0.1); }
 
     /* Footer */
     .footer {
@@ -411,13 +443,13 @@
         }
 
         .hero {
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
 
         .grid {
             grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 10px;
-            margin-bottom: 40px;
+            margin-bottom: 32px;
         }
 
         .card {
@@ -459,49 +491,54 @@
 
 </head>
 <body>
-
+<?php if ($isLoggedIn): ?> 
+<div class="auth-corner"> 
+	<a href="/dashboard" class="auth-link">Dashboard</a> 
+	<a href="/profile" class="auth-user" title="<?= htmlspecialchars($displayName) ?>"> 
+		<img class="avatar" src="<?= htmlspecialchars($avatar) ?>" alt=""> 
+		<span class="uname"><?= htmlspecialchars($displayName) ?></span> 
+	</a> 
+	<a href="/logout" class="auth-link">Logout</a> 
+</div> 
+<?php else: ?> 
+<div class="auth-corner"> 
+	<a href="/login" class="auth-link">Log in</a> 
+	<a href="/register" class="auth-link primary">Sign up</a> 
+</div> 
+<?php endif; ?>
 <div class="container">
     <div class="hero">
         <h1>
             <img src="/assets/images/brand.png" class="brand-img" alt="RageTools">
         </h1>
         <p>A toolkit for RAGE engine modding. Explore native functions, generate boilerplate scripts, and convert data between formats — streamlining the workflow from research to implementation.</p>
-        <span class="sep">·</span>
-        <p>25,039 Natives Available</p>
-		
-        <div class="hero-badge" style="margin-top: 15px;">
-            <span class="dot-red"></span>
-            RDR2 <span class="sep">·</span> 7,132
+        <div style="margin-top: 20px;">
+            <span class="sep" style="display:block; margin-bottom: 10px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">31,688 Natives Indexed</span>
+            
+			<div class="hero-badge"><span class="dot-pink"></span>GTA6 <span class="sep">·</span> 6,649</div>
+            <div class="hero-badge"><span class="dot-red"></span>RDR2 <span class="sep">·</span> 7,132</div>
+            <div class="hero-badge"><span class="dot-green"></span>GTA5 <span class="sep">·</span> 6,701</div>
+            <div class="hero-badge"><span class="dot-orange"></span>MP3 <span class="sep">·</span> 3,813</div>
+            <div class="hero-badge"><span class="dot-gold"></span>RDR <span class="sep">·</span> 3,496</div>
+            <div class="hero-badge"><span class="dot-blue"></span>GTA4 <span class="sep">·</span> 2,630</div>
+            <div class="hero-badge"><span class="dot-purple" style="width:6px; height:6px; border-radius:50%; background:#3b00a8; box-shadow:0 0 8px #3b00a8;"></span>MNCLA <span class="sep">·</span> 1,267</div>
         </div>
-
-        <div class="hero-badge">
-            <span class="dot-green"></span>
-            GTA5 <span class="sep">·</span> 6,701
-        </div>
-
-        <div class="hero-badge">
-            <span class="dot-orange"></span>
-            MP3 <span class="sep">·</span> 3,813
-        </div>
-
-        <div class="hero-badge">
-            <span class="dot-blue"></span>
-            GTA4 <span class="sep">·</span> 2,630
-        </div>
-
-        <div class="hero-badge">
-            <span class="dot-gold"></span>
-            RDR <span class="sep">·</span> 3,496
-        </div>
-		
-		<div class="hero-badge">
-			<span class="dot-pink"></span>
-			MNCLA <span class="sep">·</span> 1,267
-		</div>
     </div>
 
+    <!-- DATABASES SECTION -->
+    <div class="section-header">Game Databases</div>
     <div class="grid">
-
+		<a href="gta6.php" class="card card-gta6">
+            <div class="card-icon">
+                <img src="assets/images/gta6ndb.png" alt="GTA6 NativeDB" />
+            </div>
+            <div class="card-title">GTA6 NativeDB</div>
+            <div class="card-desc">Browse and inspect Grand Theft Auto VI native functions with full parameter details and native hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+		
         <a href="rdr2.php" class="card card-rdr">
             <div class="card-icon">
                 <img src="assets/images/rdr2ndb.png" alt="RDR2 NativeDB" />
@@ -567,6 +604,11 @@
 				Explore <span class="arrow">→</span>
 			</div>
 		</a>
+    </div>
+
+    <!-- TOOLS SECTION -->
+    <div class="section-header">Utilities</div>
+    <div class="grid">
 
         <a href="creator.php" class="card card-creator">
             <div class="card-icon">
