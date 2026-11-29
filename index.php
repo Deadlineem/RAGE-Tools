@@ -469,12 +469,6 @@
 </head>
 <body>
 
-<!-- Login / Signup corner (no PHP, just static links) -->
-<div class="auth-corner">
-    <a href="/login" class="auth-link">Log in</a>
-    <a href="/register" class="auth-link primary">Sign up</a>
-</div>
-
 <div class="container">
     <div class="hero">
         <h1>
@@ -494,7 +488,88 @@
         </div>
     </div>
 
-    <!-- TOOLS SECTION ONLY — database cards removed -->
+    <!-- DATABASES SECTION -->
+    <div class="section-header">Game Databases</div>
+    <div class="grid">
+        <a href="gta6.php" class="card card-gta6">
+            <div class="card-icon">
+                <img src="assets/images/gta6ndb.png" alt="GTA6 NativeDB" />
+            </div>
+            <div class="card-title">GTA6 NativeDB</div>
+            <div class="card-desc">Browse and inspect Grand Theft Auto VI native functions with full parameter details and native hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+        
+        <a href="rdr2.php" class="card card-rdr">
+            <div class="card-icon">
+                <img src="assets/images/rdr2ndb.png" alt="RDR2 NativeDB" />
+            </div>
+            <div class="card-title">RDR2 NativeDB</div>
+            <div class="card-desc">Browse, search, and inspect Red Dead Redemption 2 native functions with full parameter details.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="gta5.php" class="card card-gta">
+            <div class="card-icon">
+                <img src="assets/images/gta5ndb.png" alt="GTA5 NativeDB" />
+            </div>
+            <div class="card-title">GTA5 NativeDB</div>
+            <div class="card-desc">Search the complete Grand Theft Auto V native function database with signatures and hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="mp3.php" class="card card-mp3">
+            <div class="card-icon">
+                <img src="assets/images/mp3ndb.png" alt="MP3 NativeDB" />
+            </div>
+            <div class="card-title">MP3 NativeDB</div>
+            <div class="card-desc">Browse and inspect Max Payne 3 native functions with full parameter details and live signature generation.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="gta4.php" class="card card-gta4">
+            <div class="card-icon">
+                <img src="assets/images/gta4ndb.png" alt="GTA4 NativeDB" />
+            </div>
+            <div class="card-title">GTA4 NativeDB</div>
+            <div class="card-desc">Browse and inspect Grand Theft Auto IV native functions with full parameter details and native hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+
+        <a href="rdr.php" class="card card-rdr-original">
+            <div class="card-icon">
+                <img src="assets/images/rdrndb.png" alt="RDR NativeDB" />
+            </div>
+            <div class="card-title">RDR NativeDB</div>
+            <div class="card-desc">Browse and inspect Red Dead Redemption native functions with full parameter details and native hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+        
+        <a href="mncla.php" class="card card-mncla">
+            <div class="card-icon">
+                <img src="assets/images/mnclandb.png" alt="MNCLA NativeDB" />
+            </div>
+            <div class="card-title">MNCLA NativeDB</div>
+            <div class="card-desc">Browse and inspect Midnight Club: Los Angeles native functions with full parameter details and native hashes.</div>
+            <div class="card-footer">
+                Explore <span class="arrow">→</span>
+            </div>
+        </a>
+    </div>
+
+    <!-- TOOLS SECTION -->
     <div class="section-header">Utilities</div>
     <div class="grid">
 
