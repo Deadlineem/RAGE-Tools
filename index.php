@@ -1,27 +1,4 @@
-<!-- index.php -->
-<?php 
-require_once 'assets/php/connect.php'; 
-require_once 'assets/php/auth.php'; 
-// Public page — do NOT force a redirect. Just detect whether the visitor is logged in. 
-$user = null; 
-$isLoggedIn = false; 
-try { 
-	$userId = function_exists('current_user_id') ? current_user_id() : null;
-		if ($userId) { 
-			$stmt = $auth_pdo->prepare('SELECT id, username, display_name, profile_pic FROM users WHERE id = ?');
-			$stmt->execute([$userId]); $user = $stmt->fetch();
-			
-			if ($user) $isLoggedIn = true; 
-		} 
-	} catch (Throwable $e) { 
-		$user = null; 
-		$isLoggedIn = false;
-	} 
-	$displayName = $isLoggedIn ? ($user['display_name'] ?: $user['username']) : ''; 
-	$avatar = $isLoggedIn ? $user['profile_pic'] : ''; 
-?>
 <!DOCTYPE html>
-
 <html lang="en">
 <head>
     <meta charset="UTF-8">
@@ -71,82 +48,82 @@ try {
         pointer-events: none;
         z-index: 0;
     }
-	
-	.auth-corner {
-		position: fixed;
-		top: 20px;
-		right: 24px;
-		z-index: 100;
-		display: flex;
-		align-items: center;
-		gap: 8px;
-	}
 
-	.auth-corner .auth-link {
-		font-size: 13px;
-		font-weight: 600;
-		color: var(--text-secondary);
-		text-decoration: none;
-		padding: 7px 14px;
-		border-radius: 100px;
-		border: 1px solid transparent;
-		transition: all 0.2s ease;
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-	}
+    .auth-corner {
+        position: fixed;
+        top: 20px;
+        right: 24px;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
 
-	.auth-corner .auth-link:hover {
-		background: rgba(255, 255, 255, 0.05);
-		border-color: var(--border-color);
-		color: var(--text-primary);
-	}
+    .auth-corner .auth-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        text-decoration: none;
+        padding: 7px 14px;
+        border-radius: 100px;
+        border: 1px solid transparent;
+        transition: all 0.2s ease;
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+    }
 
-	.auth-corner .auth-link.primary {
-		color: #0a0a0f;
-		background: var(--accent);
-		border-color: var(--accent);
-	}
+    .auth-corner .auth-link:hover {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: var(--border-color);
+        color: var(--text-primary);
+    }
 
-	.auth-corner .auth-link.primary:hover {
-		background: var(--accent-hover);
-		border-color: var(--accent-hover);
-		box-shadow: 0 0 16px var(--accent-glow);
-		color: #0a0a0f;
-	}
+    .auth-corner .auth-link.primary {
+        color: #0a0a0f;
+        background: var(--accent);
+        border-color: var(--accent);
+    }
 
-	.auth-corner .auth-user {
-		display: flex;
-		align-items: center;
-		gap: 8px;
-		text-decoration: none;
-		color: inherit;
-		padding: 3px 12px 3px 3px;
-		border-radius: 100px;
-		border: 1px solid var(--border-color);
-		background: rgba(255, 255, 255, 0.03);
-		backdrop-filter: blur(8px);
-		-webkit-backdrop-filter: blur(8px);
-		transition: all 0.2s ease;
-	}
+    .auth-corner .auth-link.primary:hover {
+        background: var(--accent-hover);
+        border-color: var(--accent-hover);
+        box-shadow: 0 0 16px var(--accent-glow);
+        color: #0a0a0f;
+    }
 
-	.auth-corner .auth-user:hover {
-		background: rgba(255, 255, 255, 0.06);
-		border-color: var(--accent);
-	}
+    .auth-corner .auth-user {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+        color: inherit;
+        padding: 3px 12px 3px 3px;
+        border-radius: 100px;
+        border: 1px solid var(--border-color);
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+        -webkit-backdrop-filter: blur(8px);
+        transition: all 0.2s ease;
+    }
 
-	.auth-corner .auth-user .avatar {
-		width: 28px;
-		height: 28px;
-		border-radius: 50%;
-		object-fit: cover;
-		display: block;
-	}
+    .auth-corner .auth-user:hover {
+        background: rgba(255, 255, 255, 0.06);
+        border-color: var(--accent);
+    }
 
-	.auth-corner .auth-user .uname {
-		font-size: 13px;
-		font-weight: 600;
-		color: var(--text-primary);
-	}
+    .auth-corner .auth-user .avatar {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .auth-corner .auth-user .uname {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-primary);
+    }
 
     /* Page content */
     .container {
@@ -190,7 +167,6 @@ try {
     .hero-badge .dot-orange { width: 6px; height: 6px; border-radius: 50%; background: #f97316; box-shadow: 0 0 8px #f97316; animation: pulse 2s ease-in-out infinite; }
     .hero-badge .dot-blue { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation: pulse 2s ease-in-out infinite; }
     .hero-badge .dot-gold { width: 6px; height: 6px; border-radius: 50%; background: #d6a85f; box-shadow: 0 0 8px #d6a85f; animation: pulse 2s ease-in-out infinite; }
-    /* New GTA VI Pink Dot */
     .hero-badge .dot-pink { width: 6px; height: 6px; border-radius: 50%; background: #D9567A; box-shadow: 0 0 8px #D9567A; animation: pulse 2s ease-in-out infinite; }
 
     .hero h1 {
@@ -379,7 +355,7 @@ try {
     .card-rdr-original { --card-accent: #d6a85f; --card-glow: rgba(214, 168, 95, 0.14); --card-icon-bg: rgba(214, 168, 95, 0.1); }
     .card-mncla { --card-accent: #3b00a8; --card-glow: rgba(59, 0, 168, 0.14); --card-icon-bg: rgba(59, 0, 168, 0.1); }
     
-    /* New GTA VI Midnight Pink Theme */
+    /* GTA VI Midnight Pink Theme */
     .card-gta6 { 
         --card-accent: #D9567A; 
         --card-glow: rgba(217, 86, 122, 0.15); 
@@ -491,21 +467,11 @@ try {
 
 </head>
 <body>
-<?php if ($isLoggedIn): ?> 
-<div class="auth-corner"> 
-	<a href="/dashboard" class="auth-link">Dashboard</a> 
-	<a href="/profile" class="auth-user" title="<?= htmlspecialchars($displayName) ?>"> 
-		<img class="avatar" src="<?= htmlspecialchars($avatar) ?>" alt=""> 
-		<span class="uname"><?= htmlspecialchars($displayName) ?></span> 
-	</a> 
-	<a href="/logout" class="auth-link">Logout</a> 
-</div> 
-<?php else: ?> 
-<div class="auth-corner"> 
-	<a href="/login" class="auth-link">Log in</a> 
-	<a href="/register" class="auth-link primary">Sign up</a> 
-</div> 
-<?php endif; ?>
+<div class="auth-corner">
+    <a href="/login" class="auth-link">Log in</a>
+    <a href="/register" class="auth-link primary">Sign up</a>
+</div>
+
 <div class="container">
     <div class="hero">
         <h1>
@@ -515,7 +481,7 @@ try {
         <div style="margin-top: 20px;">
             <span class="sep" style="display:block; margin-bottom: 10px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">31,688 Natives Indexed</span>
             
-			<div class="hero-badge"><span class="dot-pink"></span>GTA6 <span class="sep">·</span> 6,649</div>
+            <div class="hero-badge"><span class="dot-pink"></span>GTA6 <span class="sep">·</span> 6,649</div>
             <div class="hero-badge"><span class="dot-red"></span>RDR2 <span class="sep">·</span> 7,132</div>
             <div class="hero-badge"><span class="dot-green"></span>GTA5 <span class="sep">·</span> 6,701</div>
             <div class="hero-badge"><span class="dot-orange"></span>MP3 <span class="sep">·</span> 3,813</div>
@@ -525,88 +491,7 @@ try {
         </div>
     </div>
 
-    <!-- DATABASES SECTION -->
-    <div class="section-header">Game Databases</div>
-    <div class="grid">
-		<a href="gta6.php" class="card card-gta6">
-            <div class="card-icon">
-                <img src="assets/images/gta6ndb.png" alt="GTA6 NativeDB" />
-            </div>
-            <div class="card-title">GTA6 NativeDB</div>
-            <div class="card-desc">Browse and inspect Grand Theft Auto VI native functions with full parameter details and native hashes.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-		
-        <a href="rdr2.php" class="card card-rdr">
-            <div class="card-icon">
-                <img src="assets/images/rdr2ndb.png" alt="RDR2 NativeDB" />
-            </div>
-            <div class="card-title">RDR2 NativeDB</div>
-            <div class="card-desc">Browse, search, and inspect Red Dead Redemption 2 native functions with full parameter details.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-
-        <a href="gta5.php" class="card card-gta">
-            <div class="card-icon">
-                <img src="assets/images/gta5ndb.png" alt="GTA5 NativeDB" />
-            </div>
-            <div class="card-title">GTA5 NativeDB</div>
-            <div class="card-desc">Search the complete Grand Theft Auto V native function database with signatures and hashes.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-
-        <a href="mp3.php" class="card card-mp3">
-            <div class="card-icon">
-                <img src="assets/images/mp3ndb.png" alt="MP3 NativeDB" />
-            </div>
-            <div class="card-title">MP3 NativeDB</div>
-            <div class="card-desc">Browse and inspect Max Payne 3 native functions with full parameter details and live signature generation.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-
-        <a href="gta4.php" class="card card-gta4">
-            <div class="card-icon">
-                <img src="assets/images/gta4ndb.png" alt="GTA4 NativeDB" />
-            </div>
-            <div class="card-title">GTA4 NativeDB</div>
-            <div class="card-desc">Browse and inspect Grand Theft Auto IV native functions with full parameter details and native hashes.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-
-        <a href="rdr.php" class="card card-rdr-original">
-            <div class="card-icon">
-                <img src="assets/images/rdrndb.png" alt="RDR NativeDB" />
-            </div>
-            <div class="card-title">RDR NativeDB</div>
-            <div class="card-desc">Browse and inspect Red Dead Redemption native functions with full parameter details and native hashes.</div>
-            <div class="card-footer">
-                Explore <span class="arrow">→</span>
-            </div>
-        </a>
-		
-		<a href="mncla.php" class="card card-mncla">
-			<div class="card-icon">
-				<img src="assets/images/mnclandb.png" alt="MNCLA NativeDB" />
-			</div>
-			<div class="card-title">MNCLA NativeDB</div>
-			<div class="card-desc">Browse and inspect Midnight Club: Los Angeles native functions with full parameter details and native hashes.</div>
-			<div class="card-footer">
-				Explore <span class="arrow">→</span>
-			</div>
-		</a>
-    </div>
-
-    <!-- TOOLS SECTION -->
+    <!-- TOOLS SECTION ONLY (database stuff removed) -->
     <div class="section-header">Utilities</div>
     <div class="grid">
 
