@@ -141,7 +141,7 @@ if (USE_DATABASE) {
 // =============================================
 if (!USE_DATABASE) {
     // --- JSON Data Fetching ---
-    $jsonUrl = 'https://alloc8or.re/gta5/nativedb/static/natives.json?_=1788585003';
+    $jsonUrl = 'https://ragetools.stt.to/assets/json/gta5_natives.json';
     $jsonData = null;
     $nativeData = []; // Flat list of all natives
     $namespaceData = []; // Namespace info with counts

@@ -3,51 +3,55 @@
 $currentScript = basename($_SERVER['SCRIPT_NAME']); // e.g. "rdr2.php", "index.php"
 $isHomePage = ($currentScript === 'index.php' || $currentScript === '');
 
+// Helper to check if any child in a group is active
+function isGroupActive($scripts) {
+    global $currentScript;
+    return in_array($currentScript, $scripts);
+}
+
 $navItems = [
     'home' => [
         'label' => '🏠 Home',
-        'url' => 'index.php',
+        'url' => './',
         'active' => $isHomePage
     ],
-	'rdr2natives' => [
-        'label' => '💽 RDR2 Natives',
-        'url' => 'rdr2.php',
-        'active' => ($currentScript === 'rdr2.php')
+    'gta' => [
+        'label' => '🚗 GTA',
+        'url' => '#', // Dropdown toggle, not an actual link
+        'active' => isGroupActive(['gta4.php', 'gta5.php', 'gta6.php']),
+        'submenu' => [
+            ['label' => '💽 GTA6 Natives', 'url' => 'gta6.php'],
+            ['label' => '💽 GTA5 Natives', 'url' => 'gta5.php'],
+            ['label' => '💽 GTA4 Natives', 'url' => 'gta4.php'],
+        ]
     ],
-    'gta5natives' => [
-        'label' => '💽 GTA5 Natives',
-        'url' => 'gta5.php',
-        'active' => ($currentScript === 'gta5.php')
+    'rdr' => [
+        'label' => '🤠 RDR',
+        'url' => '#',
+        'active' => isGroupActive(['rdr.php', 'rdr2.php']),
+        'submenu' => [
+            ['label' => '💽 RDR2 Natives', 'url' => 'rdr2.php'],
+            ['label' => '💽 RDR Natives', 'url' => 'rdr.php'],
+        ]
     ],
-    'mp3natives' => [
-        'label' => '💽 MP3 Natives',
+    'mp3' => [
+        'label' => '🔫 Max Payne 3',
         'url' => 'mp3.php',
         'active' => ($currentScript === 'mp3.php')
     ],
-	'gta4natives' => [
-        'label' => '💽 GTA4 Natives',
-        'url' => 'gta4.php',
-        'active' => ($currentScript === 'gta4.php')
-    ],
-	'rdrnatives' => [
-        'label' => '💽 RDR Natives',
-        'url' => 'rdr.php',
-        'active' => ($currentScript === 'rdr.php')
-    ],
-	'mnclanatives' => [
-        'label' => '💽 MNCLA Natives',
+    'mncla' => [
+        'label' => '🏎️ Midnight Club LA',
         'url' => 'mncla.php',
         'active' => ($currentScript === 'mncla.php')
     ],
-	'generator' => [
-        'label' => '⚡ Script Generator',
-        'url' => 'creator.php',
-        'active' => ($currentScript === 'creator.php')
-    ],
-    'converter' => [
-        'label' => '♻️ List Converter',
-        'url' => 'converter.php',
-        'active' => ($currentScript === 'converter.php')
+    'utilities' => [
+        'label' => '🛠️ Utilities',
+        'url' => '#',
+        'active' => isGroupActive(['creator.php', 'converter.php']),
+        'submenu' => [
+            ['label' => '⚡ Script Generator', 'url' => 'creator.php'],
+            ['label' => '♻️ List Converter', 'url' => 'converter.php'],
+        ]
     ],
     'github' => [
         'label' => '🐙 Github',
@@ -55,3 +59,4 @@ $navItems = [
         'active' => false
     ]
 ];
+?>

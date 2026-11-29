@@ -129,7 +129,7 @@ if (USE_DATABASE) {
 // JSON MODE
 // =============================================
 if (!USE_DATABASE) {
-    $jsonUrl = 'https://alloc8or.re/mp3/nativedb/static/natives.json?_=1742090400';
+    $jsonUrl = 'https://ragetools.stt.to/assets/json/mp3_natives.json';
     $jsonData = null;
     $nativeData = [];
     $namespaceData = [];

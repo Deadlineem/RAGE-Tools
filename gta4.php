@@ -129,7 +129,7 @@ if (USE_DATABASE) {
 // JSON MODE
 // =============================================
 if (!USE_DATABASE) {
-    $jsonUrl = 'https://ragetools.cyberbear.io/assets/json/gta4_natives.json';
+    $jsonUrl = 'https://ragetools.stt.to/assets/json/gta4_natives.json';
     $jsonData = null;
     $nativeData = [];
     $namespaceData = [];

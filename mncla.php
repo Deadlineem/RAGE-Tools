@@ -129,7 +129,7 @@ if (USE_DATABASE) {
 // JSON MODE
 // =============================================
 if (!USE_DATABASE) {
-    $jsonUrl = 'https://raw.githubusercontent.com/TheRouletteBoi/mncla-nativedb-data/refs/heads/master/natives.json';
+    $jsonUrl = 'https://ragetools.stt.to/assets/json/mncla_natives.json';
     $jsonData = null;
     $nativeData = [];
     $namespaceData = [];
