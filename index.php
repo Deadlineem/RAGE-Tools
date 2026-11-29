@@ -167,6 +167,7 @@
     .hero-badge .dot-orange { width: 6px; height: 6px; border-radius: 50%; background: #f97316; box-shadow: 0 0 8px #f97316; animation: pulse 2s ease-in-out infinite; }
     .hero-badge .dot-blue { width: 6px; height: 6px; border-radius: 50%; background: #38bdf8; box-shadow: 0 0 8px #38bdf8; animation: pulse 2s ease-in-out infinite; }
     .hero-badge .dot-gold { width: 6px; height: 6px; border-radius: 50%; background: #d6a85f; box-shadow: 0 0 8px #d6a85f; animation: pulse 2s ease-in-out infinite; }
+    /* New GTA VI Pink Dot */
     .hero-badge .dot-pink { width: 6px; height: 6px; border-radius: 50%; background: #D9567A; box-shadow: 0 0 8px #D9567A; animation: pulse 2s ease-in-out infinite; }
 
     .hero h1 {
@@ -355,7 +356,7 @@
     .card-rdr-original { --card-accent: #d6a85f; --card-glow: rgba(214, 168, 95, 0.14); --card-icon-bg: rgba(214, 168, 95, 0.1); }
     .card-mncla { --card-accent: #3b00a8; --card-glow: rgba(59, 0, 168, 0.14); --card-icon-bg: rgba(59, 0, 168, 0.1); }
     
-    /* GTA VI Midnight Pink Theme */
+    /* New GTA VI Midnight Pink Theme */
     .card-gta6 { 
         --card-accent: #D9567A; 
         --card-glow: rgba(217, 86, 122, 0.15); 
@@ -467,6 +468,8 @@
 
 </head>
 <body>
+
+<!-- Login / Signup corner (no PHP, just static links) -->
 <div class="auth-corner">
     <a href="/login" class="auth-link">Log in</a>
     <a href="/register" class="auth-link primary">Sign up</a>
@@ -479,9 +482,9 @@
         </h1>
         <p>A toolkit for RAGE engine modding. Explore native functions, generate boilerplate scripts, and convert data between formats — streamlining the workflow from research to implementation.</p>
         <div style="margin-top: 20px;">
-            <span class="sep" style="display:block; margin-bottom: 10px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">31,688 Natives Indexed</span>
+            <span class="sep" style="display:block; margin-bottom: 10px; color: var(--text-muted); font-size: 12px; text-transform: uppercase; letter-spacing: 1px; font-weight: 600;">31,868 Natives Indexed</span>
             
-            <div class="hero-badge"><span class="dot-pink"></span>GTA6 <span class="sep">·</span> 6,649</div>
+            <div class="hero-badge"><span class="dot-pink"></span>GTA6 <span class="sep">·</span> 6,829</div>
             <div class="hero-badge"><span class="dot-red"></span>RDR2 <span class="sep">·</span> 7,132</div>
             <div class="hero-badge"><span class="dot-green"></span>GTA5 <span class="sep">·</span> 6,701</div>
             <div class="hero-badge"><span class="dot-orange"></span>MP3 <span class="sep">·</span> 3,813</div>
@@ -491,7 +494,7 @@
         </div>
     </div>
 
-    <!-- TOOLS SECTION ONLY (database stuff removed) -->
+    <!-- TOOLS SECTION ONLY — database cards removed -->
     <div class="section-header">Utilities</div>
     <div class="grid">
 
